@@ -29,15 +29,22 @@
 
 아래는 토이프로젝트로 진행하는 스터디 매칭 플랫폼의 예시입니다.  
 
-더보기
+<details>
+<summary>더보기</summary>
 
-[##_Image|kage@cveNbN/btqY7nPOuc5/4S3kQGKpVyAneVb1jd0nv1/img.png|alignCenter|data-filename="뱃지스터디_프로세스.png" data-origin-width="1072" data-origin-height="3627" data-ke-mobilestyle="widthContent"|||_##]
+![스터디 매칭 플랫폼 주요 서비스 프로세스 전체 예시 - Sign in·부가정보 입력·그룹 관리·스터디 구성(생성/참여)·스터디 사례·스터디 참여 인증 프로세스](images/04/04-process-overview.png)
+
+</details>
 
 <br><br>
 
 > #### 상기 예시 중 `스터디 구성 프로세스 中 (생성/참여)` 를 기준으로 자세한 구성요소를 풀어보겠습니다
 
-[##_Image|kage@HjEHG/btqYW2TvBFm/s0s5YRtkvBKM74aFXjcx7K/img.png|alignCenter|data-filename="1.png" data-origin-width="1492" data-origin-height="827" data-ke-mobilestyle="widthContent"|||_##][##_Image|kage@4MElm/btqYLz5YqHc/U3Z3QMCcqOgigsZ78UHfTk/img.png|alignCenter|data-filename="2.png" data-origin-width="1492" data-origin-height="827" data-ke-mobilestyle="widthContent"|||_##][##_Image|kage@6UoAf/btqYN1A8mPH/BsHuEAtp6wUwFUdVQUdk00/img.png|alignCenter|data-filename="3.png" data-origin-width="1492" data-origin-height="827" data-ke-mobilestyle="widthContent"|||_##]
+![스터디 구성(생성/참여) 프로세스 예시 1 - 일반 사용자·그룹장·시스템 역할별 영역 구분](images/04/04-process-detail-1.png)
+
+![스터디 구성(생성/참여) 프로세스 예시 2 - 생성 이벤트와 조건문 분기 표시, 프로세스별 알림 트리거](images/04/04-process-detail-2.png)
+
+![스터디 구성(생성/참여) 프로세스 예시 3 - 참여 프로세스 흐름과 상세 depth 분리 기준](images/04/04-process-detail-3.png)
 
 <br>
 위 내용을 통해 붉은색으로 표시한 내용을 다시 정리 하면 아래와 같습니다

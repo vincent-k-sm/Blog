@@ -50,7 +50,7 @@
 
 
 
-[##_Image|kage@9lpA5/btqZefEgVAb/9yflXkkKdERNgA3HH1pyDK/img.png|alignCenter|data-filename="공통규칙.png" data-origin-width="1024" data-origin-height="687" data-ke-mobilestyle="widthContent"|||_##]
+![공통규칙 예시 슬라이드 - 날짜 표기 Format·네트워크 통신 Indicator·에러처리·안드로이드 백 버튼, 스와이프·화면 전환(CrossDissolve·Push·Present) 표기 규칙](images/06/06-common-rule-example.png)
 
 ---
 

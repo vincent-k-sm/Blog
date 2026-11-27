@@ -40,12 +40,12 @@
 <br><br>
 
 
-[##_Image|kage@Dyz6c/btqY2sj6pvi/4ouw4ixXFysoG6nHG2jyU0/img.png|alignCenter|data-filename="스크린샷 2021-03-03 오전 10.12.24.png" data-origin-width="1056" data-origin-height="356" data-ke-mobilestyle="widthContent"|관리자 웹 메뉴트리||_##]
+![관리자 웹 메뉴트리 - 1st depth 기준 스터디 관리·회원관리·1:1 문의 관리·서비스 관리와 2~3rd depth 하위 메뉴](images/05/05-menu-tree-admin.png)
 
 
 <br>
 
-[##_Image|kage@bHrttE/btqYQwuvnoK/vRbe81s46AOzDs4SdwC8xK/img.png|alignCenter|data-filename="스크린샷 2021-03-03 오전 10.14.12.png" data-origin-width="853" data-origin-height="1160" data-ke-mobilestyle="widthContent"|사용자 앱 메뉴트리||_##]  
+![사용자 앱 메뉴트리 - 로그인·내 정보 관리·스터디·채팅·설정 등 앱 메뉴 위계와 권한별 노출 구분](images/05/05-menu-tree-user.png)  
 
 <br><br>  
 

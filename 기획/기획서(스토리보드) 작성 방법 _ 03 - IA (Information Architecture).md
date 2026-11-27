@@ -64,7 +64,9 @@
 
 링크로 보기 : [구글 스프레드시트 새 창으로 열기](https://docs.google.com/spreadsheets/d/e/2PACX-1vS9R7UqTYR9Js7krQ_qHw9eERV-ehDdtDxxgTTr4RUeMGDlqs8wifo8j6umWwbZcI4GyKfWUKyw60pO/pubhtml?gid=0&single=true)
 
-[##_Image|kage@bOCY34/btqYN2LLP0k/dGFxV7vvrpVwPjFEZRPHn0/img.png|alignCenter|data-filename="스크린샷 2021-02-27 오후 3.35.10.png" data-origin-width="2183" data-origin-height="794" data-ke-mobilestyle="widthContent"|||_##][##_Image|kage@dIjWjk/btqYLzC5NEq/SB8Yf6T5gZRQ9M5P3t8UGk/img.png|alignCenter|data-filename="스크린샷 2021-02-27 오후 3.35.17.png" data-origin-width="2184" data-origin-height="870" data-ke-mobilestyle="widthContent"|||_##]
+![IA 예시 - 시스템 관리자(Admin) 권한의 화면·기능·데이터 정의: Role·Type·Depth·Component·Description·Featured·Data·Comment 열 구성](images/03/03-ia-admin.png)
+
+![IA 예시 - 사용자(APP·WEB) 권한의 화면·기능·데이터 정의](images/03/03-ia-user.png)
 
 상기 예시를 참고하여 각 단계별 상세 내용을 적는 방법을 풀어보겠습니다
 
