@@ -73,6 +73,7 @@ blog_rsc.sketch        블로그 리소스 스케치 원본
 | 16 | 라이브 운영 · CS · 스토어 심사 |
 
 - 단계별 **작성 목표 · 핵심 산출물 · 서비스 기획과의 연결점** : [게임기획/README.md](게임기획/README.md)
+- 단계별 원고 16편 목록 : [게임기획/README.md 7장](게임기획/README.md)
 - 파일럿 프로젝트 : [`infinite-prison`](https://github.com/vincent-k-sm/infinite-prison) — 16단계 원본 문서가 `planning/01~16`에 있습니다.
 
 ---
