@@ -74,7 +74,7 @@ blog_rsc.sketch        블로그 리소스 스케치 원본
 
 - 단계별 **작성 목표 · 핵심 산출물 · 서비스 기획과의 연결점** : [게임기획/README.md](게임기획/README.md)
 - 단계별 원고 16편 목록 : [게임기획/README.md 7장](게임기획/README.md)
-- 파일럿 프로젝트 : [`infinite-prison`](https://github.com/vincent-k-sm/infinite-prison) — 16단계 원본 문서가 `planning/01~16`에 있습니다.
+- 파일럿 프로젝트 : 가상의 예시 프로젝트(세로 화면 방치형 수집 RPG) — 16단계를 한 바퀴 완주하는 가정으로 `planning/01~16` 파일 번호를 붙여 썼습니다. 원고에 나오는 수치는 설명을 위한 가정값입니다.
 
 ---
 
