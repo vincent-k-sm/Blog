@@ -15,6 +15,14 @@
   3) prescriptive 규범 선언투 ("~해야 합니다", "원칙입니다", "유일한", "넣지 않습니다")
   4) generic_case 범용 예시 돌려막기 ("문서 작성 서비스", "콘텐츠 서비스", "쇼핑몰" 등)
   5) bullets      불릿 줄 수 (줄글만으로 위계가 평평해지는 것을 막는다)
+
+2026-12-02 추가된 기준(김승민 님 비서 도리 요청 — 온점 개행·문단 호흡):
+  6) para_glue    마크다운이 문단 안 줄바꿈을 공백으로 합쳐 버려, 여러 문장이 한 덩어리
+                  긴 문단으로 붙어 보이는 곳의 수. 문단 안 줄 끝에 <br>를 두거나
+                  문단을 나누지 않으면 티스토리·GitHub 렌더에서 그대로 붙는다.
+                  (원문 01~06 최대 2, 보정 전 재작성본 146곳)
+  7) long_line    100자를 넘는 줄글·불릿 한 줄의 수(URL 줄 제외).
+                  한 줄이 길면 모바일에서 2~3줄로 접혀 문단처럼 보인다. (원문 최대 3)
 """
 import re
 import sys
@@ -36,6 +44,8 @@ LIMITS = {
     'prescriptive': (0, 2),        # 규범 선언투 (원본 0)
     'generic_case': (0, 1),        # 범용 예시 돌려막기 (원본 0)
     'bullet_deficit': (0, 0),      # 불릿 최소선: 본문 900자당 1줄 (짧은 글은 완화)
+    'para_glue': (0, 4),           # 여러 문장이 한 문단으로 붙은 곳 (원문 최대 2)
+    'long_line': (0, 4),           # 100자 넘는 줄글·불릿 줄 (원문 최대 3, URL 제외)
 }
 # 경고만 하는 지표 (원고 성격에 따라 정당할 수 있다)
 WARN = {
@@ -159,6 +169,48 @@ def case_depth(paras):
     return best
 
 
+SENT_END = re.compile(r'(습니다|입니다|합니다|됩니다|세요|ㅂ니다|니다|다|요|까|죠|\.|\?|!)$')
+
+
+def rendered_lines(text):
+    """렌더 기준 문단 목록과 줄 목록.
+
+    마크다운은 문단 안의 줄바꿈을 공백으로 합치므로, 줄 끝 <br> 또는 빈 줄에서만
+    문단이 끊긴다. 불릿은 한 줄이 곧 한 문단이다. 코드블록·표·제목·이미지는 뺀다.
+    """
+    paras, lines, cur, code = [], [], [], False
+    bullet = False          # cur 이 불릿 항목인가 (뒤 줄이 들여쓰기 없이 이어지면 같은 항목)
+    for line in text.split('\n'):
+        s = line.strip()
+        if s.startswith('```'):
+            if cur:
+                paras.append(cur); cur = []
+            code = not code
+            continue
+        if code:
+            continue
+        if not s or s.startswith('![') or s.startswith('>') or s.startswith('|') or s.startswith('<br'):
+            if cur:
+                paras.append(cur); cur = []
+            continue
+        body = re.sub(r'^[-*+]\s+', '', re.sub(r'<br>$', '', s))
+        is_bullet = bool(re.match(r'^[-*+]\s+', s))
+        if is_bullet:
+            if cur:
+                paras.append(cur); cur = []
+            cur, bullet = [body], True
+        elif bullet:
+            cur.append(body)          # 불릿 항목의 이어지는 줄(레이지 컨티뉴에이션)
+        else:
+            cur.append(body)
+        lines.append(body)
+        if line.rstrip().endswith('<br>'):
+            paras.append(cur); cur = []; bullet = False
+    if cur:
+        paras.append(cur)
+    return paras, lines
+
+
 def measure(path):
     raw = load(path)
     lines = prose_lines(raw)
@@ -209,6 +261,12 @@ def measure(path):
         'mixed_sec': mixed,
     }
     m['bullet_deficit'] = max(0, len(txt) // 900 - m['bullets'])
+    rparas, rlines = rendered_lines(raw)
+    m['para_glue'] = sum(
+        1 for p in rparas
+        if len(' '.join(p)) > 110 and sum(1 for l in p if SENT_END.search(l)) >= 2)
+    m['long_line'] = sum(1 for l in rlines
+                         if len(l) > 100 and '](' not in l and 'https://' not in l)
     for key, pat in PATTERNS.items():
         if key == 'aphorism':
             continue
@@ -240,7 +298,8 @@ def main(argv):
 
     cols = ['doc', 'chars', 'period_per_1k', 'no_end_line', 'chars_per_line',
             'contrast', 'pilot', 'author_case', 'old_vocab',
-            'block_run', 'flat_ratio', 'aphorism', 'prescriptive', 'generic_case',
+            'block_run', 'flat_ratio', 'para_glue', 'long_line', 'aphorism',
+            'prescriptive', 'generic_case',
             'bullets', 'bullet_deficit', 'mixed_sec', 'fence', 'table']
     print(' | '.join(cols))
     fails = 0
