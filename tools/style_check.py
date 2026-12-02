@@ -2,10 +2,13 @@
 """블로그 원고 문체 지문 검사기 (작성자 페르소나 가이드 부록)
 
 사용 (저장소 루트에서):
-    python3 tools/style_check.py "기획/*.md" "게임기획/*.md"
+    python3 tools/style_check.py "기획/*.md" "게임기획/*.md" "외주/*.md"
     python3 tools/style_check.py <원고.md> --strict   # 기준 미달이면 exit 1
+    python3 tools/style_check.py <원고.md> --strict --min-images 4   # 이미지 최소선까지 검사
+    python3 tools/style_check.py <원고.md> --publish  # 발행 전 체크리스트를 함께 출력
 
-기준값은 작성자-페르소나-가이드.md 의 '합격 기준' 표에서 가져왔다.
+집필·검수·발행 규칙의 정본은 tools/집필-검수-규칙.md 이고, 기준값은 그 문서
+1장의 표에서 가져왔다.
 원본 코퍼스(기획/01~06)는 마침표 11.9개/1,000자, 마침표 없이 끝나는 줄 74%,
 줄당 40.2자. 현재 AI 재작성본은 24.1개/1,000자, 44%, 66.9자.
 
@@ -23,6 +26,11 @@
                   (원문 01~06 최대 2, 보정 전 재작성본 146곳)
   7) long_line    100자를 넘는 줄글·불릿 한 줄의 수(URL 줄 제외).
                   한 줄이 길면 모바일에서 2~3줄로 접혀 문단처럼 보인다. (원문 최대 3)
+
+2026-12-02 추가된 발행 기준(집필-검수-규칙.md 2·4장):
+  8) images       편당 본문 이미지 수. 트랙 최소선(기획 3~4, 게임기획 4, 외주 5~6)은
+                  --min-images 로 검사한다. 기본은 세기만 한다(이미 발행된 01·02 예외).
+  9) img_missing  저장소에 없는 이미지 링크 수. 하드 기준 0.
 """
 import re
 import sys
@@ -44,8 +52,9 @@ LIMITS = {
     'prescriptive': (0, 2),        # 규범 선언투 (원본 0)
     'generic_case': (0, 1),        # 범용 예시 돌려막기 (원본 0)
     'bullet_deficit': (0, 0),      # 불릿 최소선: 본문 900자당 1줄 (짧은 글은 완화)
-    'para_glue': (0, 4),           # 여러 문장이 한 문단으로 붙은 곳 (원문 최대 2)
-    'long_line': (0, 4),           # 100자 넘는 줄글·불릿 줄 (원문 최대 3, URL 제외)
+    'para_glue': (0, 4),           # 여러 문장이 한 문단으로 붙은 곳 (신규 원고 목표 0)
+    'long_line': (0, 4),           # 100자 넘는 줄글·불릿 줄 (신규 원고 목표 0, URL 제외)
+    'img_missing': (0, 0),         # 저장소에 없는 이미지 링크
 }
 # 경고만 하는 지표 (원고 성격에 따라 정당할 수 있다)
 WARN = {
@@ -211,6 +220,13 @@ def rendered_lines(text):
     return paras, lines
 
 
+def image_srcs(raw):
+    """본문 이미지 링크만 모은다. 코드블록·인라인 코드 안의 예시는 그림이 아니므로 뺀다."""
+    t = re.sub(r'```.*?```', '', raw, flags=re.S)
+    t = re.sub(r'`[^`\n]*`', '', t)
+    return re.findall(r'!\[[^\]]*\]\(([^)]+)\)', t)
+
+
 def measure(path):
     raw = load(path)
     lines = prose_lines(raw)
@@ -267,6 +283,13 @@ def measure(path):
         if len(' '.join(p)) > 110 and sum(1 for l in p if SENT_END.search(l)) >= 2)
     m['long_line'] = sum(1 for l in rlines
                          if len(l) > 100 and '](' not in l and 'https://' not in l)
+    srcs = image_srcs(raw)
+    m['images'] = len(srcs)
+    base = os.path.dirname(path)
+    m['img_missing'] = sum(
+        1 for s in srcs
+        if not re.match(r'^(?:https?:)?//', s.strip())
+        and not os.path.exists(os.path.normpath(os.path.join(base, s.strip()))))
     for key, pat in PATTERNS.items():
         if key == 'aphorism':
             continue
@@ -285,9 +308,30 @@ def check(m, table):
     return bad
 
 
+PUBLISH_CHECKLIST = '''
+발행 전 체크리스트 (tools/집필-검수-규칙.md 4장)
+  [기계] --strict 기준 미달 0편 · 이미지 최소선 이상 · img_missing 0
+  [사람] 제목·첫 세 문장에 주 검색어 · 검색어 배치 상한 준수
+         티스토리 태그 8~10개 입력 · 슬러그·메타 설명 80~120자 기록
+         본문=발행본 텍스트 · 이미지 상대 경로 · 하단 3종(🤖·이어지는 글·면책)
+         인덱스 README 목차·상태·발행 URL 갱신 · 발행 후 sitemap/색인 확인
+'''
+
+
 def main(argv):
     strict = '--strict' in argv
-    args = [a for a in argv[1:] if not a.startswith('--')]
+    publish = '--publish' in argv
+    min_images = 0
+    for a in argv[1:]:
+        if a.startswith('--min-images'):
+            val = a.split('=', 1)[1] if '=' in a else ''
+            if val.isdigit():
+                min_images = int(val)
+            else:                      # --min-images 3 처럼 띄어 쓴 경우
+                i = argv.index(a)
+                if i + 1 < len(argv) and argv[i + 1].isdigit():
+                    min_images = int(argv[i + 1])
+    args = [a for a in argv[1:] if not a.startswith('--') and not a.isdigit()]
     paths = []
     for a in args:
         paths += glob.glob(a) or [a]
@@ -300,13 +344,17 @@ def main(argv):
             'contrast', 'pilot', 'author_case', 'old_vocab',
             'block_run', 'flat_ratio', 'para_glue', 'long_line', 'aphorism',
             'prescriptive', 'generic_case',
-            'bullets', 'bullet_deficit', 'mixed_sec', 'fence', 'table']
+            'bullets', 'bullet_deficit', 'mixed_sec', 'fence', 'table',
+            'images', 'img_missing']
     print(' | '.join(cols))
     fails = 0
     for p in paths:
         m = measure(p)
         print(' | '.join(str(m.get(c, '')) for c in cols))
-        bad = check(m, LIMITS)
+        table = dict(LIMITS)
+        if min_images:
+            table['images'] = (min_images, 10 ** 6)
+        bad = check(m, table)
         warn = check(m, WARN)
         if bad:
             fails += 1
@@ -314,6 +362,10 @@ def main(argv):
         if warn:
             print(f'   · {m["doc"]}: (참고) ' + ', '.join(warn))
     print(f'\n검사 {len(paths)}편, 기준 미달 {fails}편')
+    if min_images:
+        print(f'이미지 최소선 {min_images}장 적용')
+    if publish:
+        print(PUBLISH_CHECKLIST)
     return 1 if (strict and fails) else 0
 
 
