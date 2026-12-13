@@ -56,10 +56,10 @@ kind: newsletter-draft
 
 ## 링크
 
-- 게임기획 12편 (저장소 원본) : https://github.com/vincent-k-sm/Blog/blob/master/게임기획
+- 게임기획 12편 발행본 : https://smkdir.tistory.com/39
 - 게임 기획 16단계 목차 : https://github.com/vincent-k-sm/Blog/blob/master/게임기획/README.md
 
 ## 발송 전 체크
 
 - 예시 프로젝트의 실패 다섯 건은 가정값입니다. 실제 프로젝트 사례를 넣을 때는 원문 링크도 함께 바꿉니다
-- 게임기획 12편 발행 후 본문 링크를 `/NN`으로 교체합니다
+- 게임기획 12편 본문 링크는 발행본(/39)으로 교체했습니다
