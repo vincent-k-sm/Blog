@@ -2,7 +2,7 @@
 
 > **기획자였던 개발자의 아카이브** · iOS 실무 노트
 > 블로그 발행본 : https://smkdir.tistory.com/ (카테고리 `iOS > 실무`)
-> 현재 상태 : **01편 원고 완료 · 발행 대기 (2026-12-20 작성)**
+> 현재 상태 : **01~02편 원고 완료 · 발행 대기 (01편 2026-12-20 · 02편 2026-12-21 작성)**
 
 iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로 정리하는 트랙입니다. 뉴스 요약에서 끝내지 않고, 날짜와 에러 코드, 지금 확인해 볼 체크리스트까지 한 편에 담습니다. 확인되지 않은 경험은 쓰지 않고, 수치와 날짜에는 공식 출처를 답니다.
 
@@ -18,8 +18,9 @@ iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로
 | 편 | 제목 | 상태 | 주 키워드 | 원본 | 블로그 |
 | --- | --- | --- | --- | --- | --- |
 | 01 | iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응 | 🟡 2026-12-20 | CocoaPods trunk 읽기 전용 | [01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응](<iOS 실무 노트 _ 01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응.md>) | 발행 대기 |
+| 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | 🟡 2026-12-21 | iOS 27.3 Siri AI ToolIntent | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) | 발행 대기 |
 
-## 2. 01편 구성
+## 2. 편별 구성
 
 | 구역 | 다루는 내용 |
 | --- | --- |
@@ -32,6 +33,23 @@ iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로
 | 최소 대응 — UIApplicationSceneManifest와 SceneDelegate | `Info.plist` 예시, `SceneDelegate` 코드, 생명주기 네 쌍 |
 | 빌드 결과물에서 직접 확인하기 | `plutil`·`xcodebuild`·`xcrun` 확인 명령 |
 | 2027년 4월 — iOS 27 SDK와 ITMS-90725 | Apple Developer News(2026-09-09), 메일 경고와 거부, Xcode 27 요구 사양 |
+| 지금 해 둘 것 — 체크리스트 | 11항목 |
+| 정리 · 🤖 AI 프롬프트 · 참고 출처 · 이어지는 글 | |
+
+### 02편 구성
+
+| 구역 | 다루는 내용 |
+| --- | --- |
+| iOS 27.3 Siri AI ToolIntent — App Shortcuts가 Siri에서 사라지는 이유 | 2026-12-14 공개, `@AppIntent(.tool)`와 핵심 주의 문장 |
+| 27.3에서 바뀐 것 — Apple 앱 전반으로 넓어진 Siri AI | 앱 범위, 언어 4개 추가(한국어는 27.2부터), iPad 카메라 Siri 모드, 베타·일일 한도 |
+| ToolIntent — @AppIntent(.tool)가 하는 일 | ToolIntent 프로토콜, title·description, 엔티티 description·Spotlight |
+| 가장 큰 함정 — ToolIntent 하나가 App Shortcuts를 Siri에서 내린다 | 앱 단위 스위치, Spotlight·Action 버튼 유지, Developer Preview에서 외부 배포 무시 |
+| 어떤 인텐트에 붙이나 — 세 가지 예외 | Siri 지원 스키마·perform 없는 인텐트·Shortcuts 전용 스키마(`schema:`) |
+| 프라이버시 — IntentAuthenticationPolicy와 visibility: .internal | 기본 인증 없음, 속성·인텐트 레벨 정책, internal 속성, 27.3 수정 항목 |
+| AFM 3 모델 세 가지 — 온디바이스와 Private Cloud Compute | Core(3B)·Core Advanced(20B)·Cloud(32K), entitlement·Small Business Program·quota |
+| 개발·배포 범위 — 지금 고객에게 보이는 범위 | 개발 프로파일 실기기·내부 TestFlight만 동작, additive API, '봄' 제출, Siri Evaluations |
+| Xcode 27.3 — xctrace와 그 밖의 변화 | 27C47·24C69(12-15 KST), `xctrace show --object-graph`, `xctrace triage` |
+| 보너스 체크 — iOS 27.4 beta는 TLS 중간 인증서를 대신 받아 오지 않는다 | AIA `caIssuers` 자동 다운로드 폐지(192098607), openssl 점검 |
 | 지금 해 둘 것 — 체크리스트 | 11항목 |
 | 정리 · 🤖 AI 프롬프트 · 참고 출처 · 이어지는 글 | |
 
@@ -55,9 +73,11 @@ iOS/실무/
 | 편 | 슬러그 | 태그 | 메타 설명 |
 | --- | --- | --- | --- |
 | 01 | cocoapods-trunk-readonly-xcode27-uiscene | CocoaPods, CocoaPods trunk 읽기 전용, pod trunk push 403, Swift Package Manager, SPM 마이그레이션, Xcode 27, UIScene, UIApplicationSceneManifest, ITMS-90725, iOS 27 SDK | CocoaPods trunk 읽기 전용 전환과 Xcode 27 UIScene 필수화, 2027년 4월 iOS 27 SDK 업로드 기준을 공식 공지로 정리했습니다. ITMS-90725 대응 체크리스트를 담았습니다. |
+| 02 | ios-27-3-siri-toolintent-app-shortcuts | iOS 27.3, Siri AI, ToolIntent, App Shortcuts, App Intents, @AppIntent, Apple Foundation Models, AFM 3 Cloud, Private Cloud Compute, Xcode 27.3 | iOS 27.3 Siri AI ToolIntent 도입 시 App Shortcuts가 Siri에서 빠지는 규칙과 AFM 3 모델·개발자 프리뷰 배포 범위, iOS 27.4 beta TLS 체크를 정리했습니다. |
 
 - 01편 발행 제목 : `iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응` (40자) — 발행 뒤 주소는 [tools/발행-제목.md](../../tools/발행-제목.md)에 반영합니다.
-- 01편 작성 기준일 : 2026-12-20. 공식 출처 링크는 원고 하단 `참고 출처`에 모아 두었습니다.
+- 02편 추천 발행 제목 : `iOS 27.3 ToolIntent와 App Shortcuts 주의점` (38자) — 보조안 `iOS 27.3 Siri AI ToolIntent·단축어 주의점` (35자). 발행 뒤 주소는 [tools/발행-제목.md](../../tools/발행-제목.md)에 반영합니다.
+- 01편 작성 기준일 : 2026-12-20. 02편 작성 기준일 : 2026-12-21. 공식 출처 링크는 원고 하단 `참고 출처`에 모아 두었습니다.
 
 ## 5. 시각 자료 (01편)
 
@@ -67,3 +87,12 @@ iOS/실무/
 - `images/01/01-4-uiscene-before-after.png` — Xcode 26 빌드 vs Xcode 27 빌드
 - `images/01/01-5-itms-90725-april-2027.png` — 2027년 4월 기준과 ITMS-90725 메일
 - `images/01/01-6-checklist-now.png` — 지금 해 둘 것 체크리스트
+
+## 6. 시각 자료 (02편)
+
+- `images/02/02-1-title-card.png` — 대표 타이틀 카드 (27.3 공개 · ToolIntent · 함정)
+- `images/02/02-2-toolintent-app-shortcuts.png` — ToolIntent 전환 시 App Shortcuts 영향 구조도 (Before/After)
+- `images/02/02-3-intent-decision-tree.png` — 어떤 인텐트에 @AppIntent(.tool)를 붙이나 (결정 트리)
+- `images/02/02-4-afm-models.png` — AFM 3 Core·Core Advanced·Cloud 비교 (PCC 조건 포함)
+- `images/02/02-5-developer-preview-scope.png` — Siri AI Developer Preview 개발·배포 범위 흐름도
+- `images/02/02-6-checklist.png` — iOS 27.3·27.4 실무 체크리스트 11항목
