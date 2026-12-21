@@ -11,8 +11,8 @@
 | **게임 기획 16단계** | 게임회사 실무 풀사이클 16단계 — 01~16편 발행(/26·/27·/28·/29·/30·/31·/32·/33·/34·/35·/36·/39·/40·/41·/42·/43) | [게임기획/README.md](게임기획/README.md) |
 | **외주 잘 맡기기** | 발주자용 문서 세트 13편 (준비 6 · 진행 4 · 마감 3) — 01~03편 발행(/44·/45·/46), 04~13편 원고 완료 | [외주/README.md](외주/README.md) |
 | **MCP 기반 서비스 운영 10장** | 배경 5장(LLM·프로토콜·도구 설계·인증·RAG) + 운영 5장(배포·검증·관측·지식·거버넌스) — 목차 확정, 01편부터 집필 대기(2027-01-01 발행 시작 예정) | [MCP운영/README.md](MCP운영/README.md) |
-| **iOS 실무 노트** | 화제 이슈 대응 정리 — 01편(CocoaPods trunk 읽기 전용·Xcode 27 UIScene·iOS 27 SDK) · 02편(iOS 27.3 Siri AI ToolIntent·App Shortcuts) 원고 완료, 발행 대기 | [iOS/실무/README.md](iOS/실무/README.md) |
-| **일상 트렌드** | 문화·연말 극장가 수치와 일정 정리 — 01편(어벤져스: 둠스데이 vs 듄: 파트 3 첫 주말 흥행) 원고 완료, 발행 대기 | [일상/README.md](일상/README.md) |
+| **iOS 실무 노트** | 화제 이슈 대응 정리 — 01편(CocoaPods trunk 읽기 전용·Xcode 27 UIScene·iOS 27 SDK) 원고 완료, 02편(iOS 27.3 Siri AI ToolIntent·App Shortcuts) 발행(/48) | [iOS/실무/README.md](iOS/실무/README.md) |
+| **일상 트렌드** | 문화·연말 극장가 수치와 일정 정리 — 01편(어벤져스: 둠스데이 vs 듄: 파트 3 첫 주말 흥행) 발행(/47) | [일상/README.md](일상/README.md) |
 
 ---
 
@@ -137,7 +137,7 @@ iOS 개발자가 바로 부딪히는 변화를 공식 공지·문서만으로 �
 | 편 | 제목 | 상태 | 원본 |
 | --- | --- | --- | --- |
 | 01 | iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응 | 🟡 원고 완료 · 발행 대기 (2026-12-20) | [01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응](<iOS/실무/iOS 실무 노트 _ 01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응.md>) |
-| 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | 🟡 원고 완료 · 발행 대기 (2026-12-21) | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS/실무/iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) |
+| 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | ✅ 발행 [/48](https://smkdir.tistory.com/48) (2026-12-22) | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS/실무/iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) |
 
 - 인덱스·발행 메타(슬러그·태그·설명) : [iOS/실무/README.md](iOS/실무/README.md)
 
@@ -149,7 +149,7 @@ iOS 개발자가 바로 부딪히는 변화를 공식 공지·문서만으로 �
 
 | 편 | 제목 | 상태 | 원본 |
 | --- | --- | --- | --- |
-| 01 | 어벤져스: 둠스데이 vs 듄: 파트 3 — 첫 주말 흥행 정리 | 🟡 원고 완료 · 발행 대기 (2026-12-21) | [01 - 어벤져스 둠스데이 vs 듄 파트 3 첫 주말 흥행 정리](<일상/일상 트렌드 _ 01 - 어벤져스 둠스데이 vs 듄 파트 3 첫 주말 흥행 정리.md>) |
+| 01 | 어벤져스: 둠스데이 vs 듄: 파트 3 — 첫 주말 흥행 정리 | ✅ 발행 [/47](https://smkdir.tistory.com/47) (2026-12-22) | [01 - 어벤져스 둠스데이 vs 듄 파트 3 첫 주말 흥행 정리](<일상/일상 트렌드 _ 01 - 어벤져스 둠스데이 vs 듄 파트 3 첫 주말 흥행 정리.md>) |
 
 - 인덱스·발행 메타(슬러그·태그·설명) : [일상/README.md](일상/README.md)
 

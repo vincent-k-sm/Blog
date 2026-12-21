@@ -2,7 +2,7 @@
 
 > **기획자였던 개발자의 아카이브** · iOS 실무 노트
 > 블로그 발행본 : https://smkdir.tistory.com/ (카테고리 `iOS > 실무`)
-> 현재 상태 : **01~02편 원고 완료 · 발행 대기 (01편 2026-12-20 · 02편 2026-12-21 작성)**
+> 현재 상태 : **02편 발행(2026-12-22, /48) · 01편 원고 완료(발행 대기)** (01편 2026-12-20 · 02편 2026-12-21 작성)
 
 iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로 정리하는 트랙입니다. 뉴스 요약에서 끝내지 않고, 날짜와 에러 코드, 지금 확인해 볼 체크리스트까지 한 편에 담습니다. 확인되지 않은 경험은 쓰지 않고, 수치와 날짜에는 공식 출처를 답니다.
 
@@ -18,7 +18,7 @@ iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로
 | 편 | 제목 | 상태 | 주 키워드 | 원본 | 블로그 |
 | --- | --- | --- | --- | --- | --- |
 | 01 | iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응 | 🟡 2026-12-20 | CocoaPods trunk 읽기 전용 | [01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응](<iOS 실무 노트 _ 01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응.md>) | 발행 대기 |
-| 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | 🟡 2026-12-21 | iOS 27.3 Siri AI ToolIntent | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) | 발행 대기 |
+| 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | ✅ 2026-12-22 | iOS 27.3 Siri AI ToolIntent | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) | [/48](https://smkdir.tistory.com/48) (2026-12-22) |
 
 ## 2. 편별 구성
 
@@ -76,7 +76,7 @@ iOS/실무/
 | 02 | ios-27-3-siri-toolintent-app-shortcuts | iOS 27.3, Siri AI, ToolIntent, App Shortcuts, App Intents, @AppIntent, Apple Foundation Models, AFM 3 Cloud, Private Cloud Compute, Xcode 27.3 | iOS 27.3 Siri AI ToolIntent 도입 시 App Shortcuts가 Siri에서 빠지는 규칙과 AFM 3 모델·개발자 프리뷰 배포 범위, iOS 27.4 beta TLS 체크를 정리했습니다. |
 
 - 01편 발행 제목 : `iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응` (40자) — 발행 뒤 주소는 [tools/발행-제목.md](../../tools/발행-제목.md)에 반영합니다.
-- 02편 추천 발행 제목 : `iOS 27.3 ToolIntent와 App Shortcuts 주의점` (38자) — 보조안 `iOS 27.3 Siri AI ToolIntent·단축어 주의점` (35자). 발행 뒤 주소는 [tools/발행-제목.md](../../tools/발행-제목.md)에 반영합니다.
+- 02편 발행 제목 : `iOS 27.3 ToolIntent와 App Shortcuts 주의점` (38자) — [/48](https://smkdir.tistory.com/48) (2026-12-22), 자동 슬러그 `iOS-273-ToolIntent와-App-Shortcuts-주의점`. [tools/발행-제목.md](../../tools/발행-제목.md) 반영.
 - 01편 작성 기준일 : 2026-12-20. 02편 작성 기준일 : 2026-12-21. 공식 출처 링크는 원고 하단 `참고 출처`에 모아 두었습니다.
 
 ## 5. 시각 자료 (01편)
