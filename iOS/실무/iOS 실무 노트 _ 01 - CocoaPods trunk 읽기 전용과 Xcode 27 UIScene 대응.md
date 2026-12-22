@@ -212,13 +212,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 AppDelegate에 두었던 생명주기 메서드도 짝을 찾아 옮깁니다<br>
 Apple 문서에 나온 대응은 네 쌍입니다.
 
-```
-UIApplicationDelegate                  UISceneDelegate
-applicationDidBecomeActive(_:)      →  sceneDidBecomeActive(_:)
-applicationWillResignActive(_:)     →  sceneWillResignActive(_:)
-applicationDidEnterBackground(_:)   →  sceneDidEnterBackground(_:)
-applicationWillEnterForeground(_:)  →  sceneWillEnterForeground(_:)
-```
+| UIApplicationDelegate | UISceneDelegate |
+| --- | --- |
+| applicationDidBecomeActive(_:) | sceneDidBecomeActive(_:) |
+| applicationWillResignActive(_:) | sceneWillResignActive(_:) |
+| applicationDidEnterBackground(_:) | sceneDidEnterBackground(_:) |
+| applicationWillEnterForeground(_:) | sceneWillEnterForeground(_:) |
 
 한 가지 주의할 점이 있습니다<br>
 씬 생명주기를 받아들이면 UIKit은 AppDelegate에 남아 있는 위 메서드를 더 이상 부르지 않습니다.

@@ -59,7 +59,7 @@ LIMITS = {
 # 경고만 하는 지표 (원고 성격에 따라 정당할 수 있다)
 WARN = {
     'fence': (0, 6),               # 코드블록 개수 (원본 0~3, 현재 게임기획 6~10)
-    'table': (0, 12),              # 마크다운 표 행 수
+    'table': (0, 200),             # 마크다운 표 행 수 (2026-12-22부터 표 성격 데이터는 실제 표로 작성)
     'author_case': (0, 7),         # '작성자의 경우' + '개인적으로' — 서명 지표이므로 적으면 오히려 의심
     'flat_ratio': (0, 55),         # 3~5줄 문단 비율(%) — 정사각형 블록이 많으면 평평해 보인다
     'mixed_sec': (2, 99),          # 불릿과 줄글이 함께 있는 섹션 수
@@ -293,7 +293,9 @@ def measure(path):
     for key, pat in PATTERNS.items():
         if key == 'aphorism':
             continue
-        m[key] = len(re.findall(pat, txt))
+        # 표 행(파이프 표)은 데이터 셀이므로 문체 패턴 수에 넣지 않는다 (코드블록과 같은 취급)
+        ptxt = ' '.join(l for l in lines if not l.startswith('|'))
+        m[key] = len(re.findall(pat, ptxt))
     return m
 
 
