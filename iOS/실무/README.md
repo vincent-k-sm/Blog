@@ -2,7 +2,7 @@
 
 > **기획자였던 개발자의 아카이브** · iOS 실무 노트
 > 블로그 발행본 : https://smkdir.tistory.com/ (카테고리 `iOS > 실무`)
-> 현재 상태 : **02편 발행(2026-12-22, /48) · 01편 원고 완료(발행 대기)** (01편 2026-12-20 · 02편 2026-12-21 작성)
+> 현재 상태 : **02편·03편 발행(2026-12-22 /48 · 2026-12-24 /50) · 01편 원고 완료(발행 대기)** (01편 2026-12-20 · 02편 2026-12-21 · 03편 2026-12-24 작성)
 
 iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로 정리하는 트랙입니다. 뉴스 요약에서 끝내지 않고, 날짜와 에러 코드, 지금 확인해 볼 체크리스트까지 한 편에 담습니다. 확인되지 않은 경험은 쓰지 않고, 수치와 날짜에는 공식 출처를 답니다.
 
@@ -19,6 +19,7 @@ iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로
 | --- | --- | --- | --- | --- | --- |
 | 01 | iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응 | 🟡 2026-12-20 | CocoaPods trunk 읽기 전용 | [01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응](<iOS 실무 노트 _ 01 - CocoaPods trunk 읽기 전용과 Xcode 27 UIScene 대응.md>) | 발행 대기 |
 | 02 | iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점 | ✅ 2026-12-22 | iOS 27.3 Siri AI ToolIntent | [02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점](<iOS 실무 노트 _ 02 - iOS 27.3 Siri AI ToolIntent와 App Shortcuts 전환 주의점.md>) | [/48](https://smkdir.tistory.com/48) (2026-12-22) |
+| 03 | Xcode 27.3 GitHub Copilot과 .aea 전환 주의점 | ✅ 2026-12-24 | Xcode 27.3 GitHub Copilot | [03 - Xcode 27.3 GitHub Copilot와 Coding Intelligence 스킬](<iOS 실무 노트 _ 03 - Xcode 27.3 GitHub Copilot와 Coding Intelligence 스킬.md>) | [/50](https://smkdir.tistory.com/50) (2026-12-24) |
 
 ## 2. 편별 구성
 
@@ -53,6 +54,21 @@ iOS 개발자가 실제로 부딪히는 변화를 공식 공지·문서만으로
 | 지금 해 둘 것 — 체크리스트 | 11항목 |
 | 정리 · 🤖 AI 프롬프트 · 참고 출처 · 이어지는 글 | |
 
+### 03편 구성
+
+| 구역 | 다루는 내용 |
+| --- | --- |
+| Xcode 27.3 — 코딩 어시스턴트에 GitHub Copilot이 들어왔다 | 2026-12-14 공개(27C47), .xip 마지막 릴리스, 글의 기준 |
+| 27.3에서 바뀐 것 — 한 장으로 보면 | Swift 6.4, 6개 OS SDK, macOS Tahoe 26.6 요구, 네 갈래 변화 |
+| GitHub Copilot — 회사 계정으로 Xcode 안에서 | Coding Intelligence의 Copilot 지원, 계정·조직 정책 확인 |
+| Coding Intelligence 스킬 — 에이전트에 붙은 도구들 | macos-touch-gestures·Foundation Models·Siri Evaluations·Localization |
+| Swift Testing와 XCUIAutomation — UI 테스트의 자리 | XCUIAutomation, XCUIHinge(iPhone Duo), 프리뷰 |
+| Instruments — xctrace 쪽 변화 | `xctrace triage`, Markdown·Mermaid 내보내기, View Body·View Properties 제거 |
+| Device Hub와 시뮬레이터 — 드래그 설치 | .app/.ipa 드래그, 옵션 드래그 두 손가락, CarPlay USB 제약 |
+| .xip은 마지막 — Apple Encrypted Archive(.aea)로 | `archiveutil extractXcodeAEA`, 자동 다운로드 스크립트 점검 |
+| 지금 확인할 것 — 체크리스트 | 10항목 |
+| 정리 · 🤖 AI 프롬프트 · 참고 출처 · 이어지는 글 | |
+
 ## 3. 파일 규칙
 
 ```
@@ -74,10 +90,12 @@ iOS/실무/
 | --- | --- | --- | --- |
 | 01 | cocoapods-trunk-readonly-xcode27-uiscene | CocoaPods, CocoaPods trunk 읽기 전용, pod trunk push 403, Swift Package Manager, SPM 마이그레이션, Xcode 27, UIScene, UIApplicationSceneManifest, ITMS-90725, iOS 27 SDK | CocoaPods trunk 읽기 전용 전환과 Xcode 27 UIScene 필수화, 2027년 4월 iOS 27 SDK 업로드 기준을 공식 공지로 정리했습니다. ITMS-90725 대응 체크리스트를 담았습니다. |
 | 02 | ios-27-3-siri-toolintent-app-shortcuts | iOS 27.3, Siri AI, ToolIntent, App Shortcuts, App Intents, @AppIntent, Apple Foundation Models, AFM 3 Cloud, Private Cloud Compute, Xcode 27.3 | iOS 27.3 Siri AI ToolIntent 도입 시 App Shortcuts가 Siri에서 빠지는 규칙과 AFM 3 모델·개발자 프리뷰 배포 범위, iOS 27.4 beta TLS 체크를 정리했습니다. |
+| 03 | xcode-27-3-github-copilot-aea | Xcode 27.3, GitHub Copilot, Xcode 업데이트, Coding Intelligence, Instruments, xctrace, Apple Encrypted Archive, .aea, Swift Testing, iOS 개발 | Xcode 27.3에서 추가된 GitHub Copilot 지원과 Coding Intelligence 스킬 4종, xctrace·Device Hub 변화, .xip 마지막 릴리스와 .aea 전환을 정리했습니다. |
 
 - 01편 발행 제목 : `iOS 대란 정리: CocoaPods·Xcode 27 UIScene 대응` (40자) — 발행 뒤 주소는 [tools/발행-제목.md](../../tools/발행-제목.md)에 반영합니다.
 - 02편 발행 제목 : `iOS 27.3 ToolIntent와 App Shortcuts 주의점` (38자) — [/48](https://smkdir.tistory.com/48) (2026-12-22), 자동 슬러그 `iOS-273-ToolIntent와-App-Shortcuts-주의점`. [tools/발행-제목.md](../../tools/발행-제목.md) 반영.
-- 01편 작성 기준일 : 2026-12-20. 02편 작성 기준일 : 2026-12-21. 공식 출처 링크는 원고 하단 `참고 출처`에 모아 두었습니다.
+- 03편 발행 제목 : `Xcode 27.3 GitHub Copilot과 .aea 전환 주의점` (38자) — [/50](https://smkdir.tistory.com/50) (2026-12-24), 카테고리 `iOS > 실무`, 홈주제 `직장·자기계발 > IT 인터넷`, 태그 10개. 문단 호흡 `<br />` 33 · 여백 57 · 이미지 6/6 MD5 일치.
+- 01편 작성 기준일 : 2026-12-20. 02편 작성 기준일 : 2026-12-21. 03편 작성 기준일 : 2026-12-24. 공식 출처 링크는 원고 하단 `참고 출처`에 모아 두었습니다.
 
 ## 5. 시각 자료 (01편)
 
@@ -96,3 +114,12 @@ iOS/실무/
 - `images/02/02-4-afm-models.png` — AFM 3 Core·Core Advanced·Cloud 비교 (PCC 조건 포함)
 - `images/02/02-5-developer-preview-scope.png` — Siri AI Developer Preview 개발·배포 범위 흐름도
 - `images/02/02-6-checklist.png` — iOS 27.3·27.4 실무 체크리스트 11항목
+
+## 7. 시각 자료 (03편)
+
+- `images/03/03-1-title-card.png` — 대표 타이틀 카드 (27C47 · GitHub Copilot · .xip → .aea)
+- `images/03/03-2-release-facts.png` — 릴리스 사실 정리 (빌드·SDK·요구 사양·배포)
+- `images/03/03-3-coding-intelligence-skills.png` — Coding Intelligence 스킬 4종
+- `images/03/03-4-xctrace-changes.png` — Instruments·xctrace 변화와 없어진 instrument
+- `images/03/03-5-xip-to-aea.png` — .xip에서 .aea로 (archiveutil extractXcodeAEA)
+- `images/03/03-6-checklist.png` — 업데이트 확인 체크리스트 10항목
